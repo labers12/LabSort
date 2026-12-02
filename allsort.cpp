@@ -43,3 +43,20 @@ void insertionsort(int* mas, size_t size) {
         }
     }
 }
+
+void selectionsort(int* mas, size_t size) {
+    if (mas != NULL) {
+        int z = 0;
+
+        for (size_t i = size - 1; i > 0; --i) {
+            int max_idx = 0;
+            for (size_t j = 0; j <= i; ++j) {
+                if (mas[j] > mas[max_idx]) max_idx = j;
+            }
+
+            z = mas[max_idx];
+            mas[max_idx] = mas[i];
+            mas[i] = z;
+        }
+    }
+}
