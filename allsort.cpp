@@ -13,3 +13,19 @@ void simplesort(int* mas, size_t size) {
         }
     }
 }
+
+void bubblesort(int* mas, size_t size) {
+    if (mas != NULL) {
+        int z;
+        for (size_t i = size - 1; i != 0; i--) {
+            for (size_t j = 0; j < i; ++j) {
+                if (mas[j] > mas[j+1]) {
+                    z = mas[j];
+                    mas[j] = mas[j+1];
+                    mas[j+1] = z;
+                }
+            }
+        }
+    }
+}
+
