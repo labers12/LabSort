@@ -54,4 +54,30 @@ int main() {
     }
 
     printf("\n");
+
+    int masrand3[size] = {6,32,5,68,1,425,9,1,4,2};
+    int massort3[size] = {0,1,2,3,4,5,6,7,8,9};
+    int masreverse3[size] = {9,8,7,6,5,4,3,2,1,0};
+
+    insertionsort(masrand3,size);
+    insertionsort(massort3,size);
+    insertionsort(masreverse3,size);
+
+    for (size_t i = 0; i < size; ++i) {
+        printf("%d ",masrand3[i]);
+    }
+
+    printf("\n");
+
+    for (size_t i = 0; i < size; ++i) {
+        printf("%d ",massort3[i]);
+    }
+
+    printf("\n");
+
+    for (size_t i = 0; i < size; ++i) {
+        printf("%d ",masreverse3[i]);
+    }
+
+    printf("\n");
 }

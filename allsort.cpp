@@ -29,3 +29,17 @@ void bubblesort(int* mas, size_t size) {
     }
 }
 
+void insertionsort(int* mas, size_t size) {
+    if (mas != NULL) {
+        for (size_t i = 1; i < size; ++i) {
+            size_t j = i;
+            int target = mas[i];
+
+            while (j > 0 && mas[j-1] > target) {
+                mas[j] = mas[j-1];
+                j--;
+            }
+            mas[j] = target;
+        }
+    }
+}
