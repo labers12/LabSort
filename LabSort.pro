@@ -4,6 +4,7 @@ CONFIG -= app_bundle
 CONFIG -= qt
 
 SOURCES += \
+        allsort.cpp \
         main.cpp
 
 HEADERS += \
