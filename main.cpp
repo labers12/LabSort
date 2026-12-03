@@ -106,4 +106,33 @@ int main() {
     }
 
     printf("\n");
+
+    int masrand5[size] = {6,32,5,68,1,425,9,1,4,2};
+    int massort5[size] = {0,1,2,3,4,5,6,7,8,9};
+    int masreverse5[size] = {9,8,7,6,5,4,3,2,1,0};
+
+
+    mergesort(masrand5,0,size-1);
+    mergesort(massort5,0,size-1);
+    mergesort(masreverse5,0,size-1);
+
+    for (size_t i = 0; i < size; ++i) {
+        printf("%d ",masrand5[i]);
+    }
+
+    printf("\n");
+
+    for (size_t i = 0; i < size; ++i) {
+        printf("%d ",massort5[i]);
+    }
+
+    printf("\n");
+
+    for (size_t i = 0; i < size; ++i) {
+        printf("%d ",masreverse5[i]);
+    }
+
+    printf("\n");
+
+    return 0;
 }
