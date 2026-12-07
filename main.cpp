@@ -34,7 +34,7 @@ int *create_rand_mas(size_t size, int min, int max) {
 }
 
 
-int *create_sort_mas(size_t size, int min, int max) {
+int *create_sort_mas(size_t size, int min) {
     int *mas = (int*) malloc(size * sizeof(int));
 
     if (mas == NULL) return NULL;
@@ -43,8 +43,7 @@ int *create_sort_mas(size_t size, int min, int max) {
     mas[0] = min;
 
     for (size_t i = 1; i < size; ++i) {
-        int step = 1 + rand() % max;
-        mas[i] = mas[i - 1] + step;
+        mas[i] = mas[i - 1] + 1;
     }
 
     return mas;
@@ -60,8 +59,7 @@ int *create_reverse_mas(size_t size, int max) {
     mas[0] = max;
 
     for (size_t i = 1; i < size; ++i) {
-        int step = 1 + rand() % max;
-        mas[i] = mas[i - 1] - step;
+        mas[i] = mas[i - 1] - 1;
     }
 
     return mas;
@@ -74,7 +72,7 @@ int main() {
     srand(time(NULL));
 
     int* mas_rand = create_rand_mas(size,min,max);
-    int* mas_sort = create_sort_mas(size,min,max);
+    int* mas_sort = create_sort_mas(size,min);
     int* mas_reverse = create_reverse_mas(size,max);
 
 
@@ -91,7 +89,7 @@ int main() {
     free(mas_reverse);
 
     mas_rand = create_rand_mas(size,min,max);
-    mas_sort = create_sort_mas(size,min,max);
+    mas_sort = create_sort_mas(size,min);
     mas_reverse = create_reverse_mas(size,max);
 
     bubblesort(mas_rand,size);
@@ -107,7 +105,7 @@ int main() {
     free(mas_reverse);
 
     mas_rand = create_rand_mas(size,min,max);
-    mas_sort = create_sort_mas(size,min,max);
+    mas_sort = create_sort_mas(size,min);
     mas_reverse = create_reverse_mas(size,max);
 
     insertionsort(mas_rand,size);
@@ -123,7 +121,7 @@ int main() {
     free(mas_reverse);
 
     mas_rand = create_rand_mas(size,min,max);
-    mas_sort = create_sort_mas(size,min,max);
+    mas_sort = create_sort_mas(size,min);
     mas_reverse = create_reverse_mas(size,max);
 
     selectionsort(mas_rand,size);
@@ -139,12 +137,12 @@ int main() {
     free(mas_reverse);
 
     mas_rand = create_rand_mas(size,min,max);
-    mas_sort = create_sort_mas(size,min,max);
+    mas_sort = create_sort_mas(size,min);
     mas_reverse = create_reverse_mas(size,max);
 
-    mergesort(mas_rand,0, size);
-    mergesort(mas_sort,0, size);
-    mergesort(mas_reverse,0,size);
+    mergesort(mas_rand,0, size - 1);
+    mergesort(mas_sort,0, size - 1);
+    mergesort(mas_reverse,0,size - 1);
 
     check(mas_rand, size);
     check(mas_sort,size);
