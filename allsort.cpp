@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 void simplesort(int* mas, size_t size) {
-    if (mas != NULL) {
+    if (mas != NULL && size >= 2) {
         int z;
         for (size_t i = 0; i < size - 1; ++i) {
             if (mas[i] > mas[i+1]) {
@@ -16,7 +16,7 @@ void simplesort(int* mas, size_t size) {
 }
 
 void bubblesort(int* mas, size_t size) {
-    if (mas != NULL) {
+    if (mas != NULL && size >= 2) {
         int z;
         for (size_t i = size - 1; i != 0; i--) {
             for (size_t j = 0; j < i; ++j) {
@@ -31,7 +31,7 @@ void bubblesort(int* mas, size_t size) {
 }
 
 void insertionsort(int* mas, size_t size) {
-    if (mas != NULL) {
+    if (mas != NULL && size >= 2) {
         for (size_t i = 1; i < size; ++i) {
             size_t j = i;
             int target = mas[i];
@@ -46,7 +46,7 @@ void insertionsort(int* mas, size_t size) {
 }
 
 void selectionsort(int* mas, size_t size) {
-    if (mas != NULL) {
+    if (mas != NULL && size >= 2) {
         int z = 0;
 
         for (size_t i = size - 1; i > 0; --i) {
@@ -77,6 +77,12 @@ void mergesort(int* mas, int left, int right) {
     int* leftmas = (int*) malloc(leftsize * sizeof(int));
     int* rightmas = (int*) malloc(rightsize * sizeof(int));
 
+    if (leftmas == NULL || rightmas == NULL) {
+        free(leftmas);
+        free(rightmas);
+        return;
+    }
+
     for (i = 0; i < leftsize; i++) {
         leftmas[i] = mas[left + i];
     }
@@ -89,7 +95,7 @@ void mergesort(int* mas, int left, int right) {
 
     while (i < leftsize && j < rightsize) {
 
-        if (leftmas[i] < rightmas[j]) {
+        if (leftmas[i] <= rightmas[j]) {
             mas[k++] = leftmas[i++];
         } else {
             mas[k++] = rightmas[j++];
