@@ -2,6 +2,7 @@
 #include "allsort.h"
 #include <stdlib.h>
 #include <time.h>
+#include <string.h>
 
 void check(int *mas, size_t size) {
     int flag = 0;
@@ -56,6 +57,59 @@ int* create_mas(size_t size, int rangeA, int rangeB, int type) {
     return mas;
 }
 
+enum TypeOderData
+{
+    RANDOM, // случайный
+    ODERUP,   // по возрастанию
+    ODERDOWN, // по убыванию
+};
+
+struct DataSort {
+    char name[100];
+    TypeOderData type;
+    int size;
+    double time;
+};
+
+void SortInfoTab(DataSort *tab, int *masIX, int size, int field)
+{
+    for (int i = 0; i < size; i++)
+        for (int j = 0; j < size - 1; j++)
+        {
+            int swap = 0;
+
+            switch (field)
+            {
+            case 0:
+                if (strcmp(tab[masIX[j]].name,
+                           tab[masIX[j+1]].name) > 0)
+                    swap = 1;
+                break;
+
+            case 1:
+                if (tab[masIX[j]].type > tab[masIX[j+1]].type)
+                    swap = 1;
+                break;
+
+            case 2:
+                if (tab[masIX[j]].size > tab[masIX[j+1]].size)
+                    swap = 1;
+                break;
+
+            case 3:
+                if (tab[masIX[j]].time > tab[masIX[j+1]].time)
+                    swap = 1;
+                break;
+            }
+
+            if (swap == 1)
+            {
+                int z = masIX[j];
+                masIX[j] = masIX[j+1];
+                masIX[j+1] = z;
+            }
+        }
+}
 
 int main() {
 
